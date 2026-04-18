@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-hallucination-detector"
+version = "1.0.0"
+description = "LLM hallucination detection and judge calibration toolkit"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+
+dependencies = [
+    "numpy>=1.24.0",
+    "sentence-transformers>=2.2.0",
+    "spacy>=3.6.0",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0.0"]
+anthropic = ["anthropic>=0.20.0"]
+dashboard = ["streamlit>=1.28.0"]
+server = ["fastapi>=0.104.0", "uvicorn>=0.24.0"]
+all = ["openai>=1.0.0", "anthropic>=0.20.0", "streamlit>=1.28.0", "fastapi>=0.104.0", "uvicorn>=0.24.0"]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "fastapi>=0.104.0",
+    "httpx>=0.25.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+disallow_untyped_defs = true
